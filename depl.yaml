@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nest-deploy-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nest-deploy-app
+  template:
+    metadata:
+      labels:
+        app: nest-deploy-app
+    spec:
+      containers:
+        - name: nest-deploy-app
+          image: kavyagk/nest-deploy-app:latest
+          ports:
+            - containerPort: 3000
